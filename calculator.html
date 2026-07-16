@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#1e293b;
+}
+
+.calculator{
+    width:320px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.display{
+    width:100%;
+    height:70px;
+    background:#111827;
+    color:white;
+    text-align:right;
+    font-size:30px;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    overflow:hidden;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    height:60px;
+    border:none;
+    border-radius:10px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.number{
+    background:#334155;
+    color:white;
+}
+
+.operator{
+    background:#f59e0b;
+    color:white;
+}
+
+.equal{
+    background:#10b981;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.delete{
+    background:#64748b;
+    color:white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+
+<div class="display" id="display">0</div>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">AC</button>
+<button class="delete" onclick="deleteLast()">DEL</button>
+<button class="operator" onclick="append('/')">÷</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('-')">-</button>
+
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="number" style="grid-column:span 2;" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+
+</div>
+
+</div>
+
+<script>
+
+let display=document.getElementById("display");
+
+function append(value){
+
+    if(display.innerText==="0")
+        display.innerText=value;
+    else
+        display.innerText+=value;
+}
+
+function clearDisplay(){
+    display.innerText="0";
+}
+
+function deleteLast(){
+
+    let text=display.innerText;
+
+    if(text.length===1)
+        display.innerText="0";
+    else
+        display.innerText=text.slice(0,-1);
+}
+
+function calculate(){
+
+    try{
+
+        let expression=display.innerText
+        .replace(/×/g,"*")
+        .replace(/÷/g,"/");
+
+        display.innerText=eval(expression);
+
+    }
+
+    catch{
+
+        display.innerText="Error";
+    }
+}
+
+document.addEventListener("keydown",function(e){
+
+if(!isNaN(e.key)){
+append(e.key);
+}
+
+else if(e.key=="+"||e.key=="-"||e.key=="*"||e.key=="/"){
+append(e.key);
+}
+
+else if(e.key=="."){
+append(".");
+}
+
+else if(e.key=="Enter"){
+e.preventDefault();
+calculate();
+}
+
+else if(e.key=="Backspace"){
+deleteLast();
+}
+
+else if(e.key=="Escape"){
+clearDisplay();
+}
+
+});
+
+</script>
+
+</body>
+</html>
